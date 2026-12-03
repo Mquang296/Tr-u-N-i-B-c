@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trâu Núi Bắc - Đặc sản Tây Bắc</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- THANH MENU -->
+<header class="header">
+    <img src="./logo.jpg" alt="Logo Trâu Núi Bắc" 
+     style="width: 100px; height: 250px; object-fit: contain;">
+    <a href="#" class="logo">🐃 TRÂU NÚI BẮC</a>
+    
+    <nav>
+        <a href="#home">Trang chủ</a>
+        <a href="#products">Sản phẩm</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#contact">Liên hệ</a>
+    </nav>
+
+    <button class="cart-button" onclick="openCart()">
+        🛒 Giỏ hàng <span id="cart-count">0</span>
+    </button>
+</header>
+
+<!-- TRANG CHỦ -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">ĐẶC SẢN VÙNG CAO TÂY BẮC</span>
+        <h1>HƯƠNG VỊ NÚI RỪNG<br><span>TÂY BẮC</span></h1>
+        <p>
+            Thịt trâu gác bếp - Mang hương vị truyền thống
+            đến từng bữa ăn của gia đình bạn.
+        </p>
+        <a href="#products" class="main-button">KHÁM PHÁ SẢN PHẨM →</a>
+    </div>
+</section>
+
+<!-- CAM KẾT -->
+<section class="features">
+    <div>🚚 <strong>Giao hàng toàn quốc</strong></div>
+    <div>📦 <strong>Đóng gói cẩn thận</strong></div>
+    <div>🌿 <strong>Đặc sản Tây Bắc</strong></div>
+    <div>☎️ <strong>Hỗ trợ khách hàng</strong></div>
+</section>
+
+<!-- SẢN PHẨM -->
+<section class="products-section" id="products">
+    <div class="section-heading">
+        <span>SẢN PHẨM CỦA CHÚNG TÔI</span>
+        <h2>ĐẶC SẢN TRÂU NÚI BẮC</h2>
+        <p>Lựa chọn hương vị bạn yêu thích</p>
+    </div>
+
+    <div class="search-box">
+        <input id="search-input" type="text"
+               placeholder="Tìm kiếm sản phẩm...">
+    </div>
+    
+    <div class="product-list" id="product-list"></div>
+</section>
+
+<!-- GIỚI THIỆU -->
+<section class="about" id="about">
+    <div class="about-content">
+        <span>VỀ CHÚNG TÔI</span>
+        <h2>TRÂU NÚI BẮC</h2>
+        <p>
+            Trâu Núi Bắc là thương hiệu hướng đến việc giới thiệu
+            đặc sản thịt trâu gác bếp và nét ẩm thực truyền thống
+            của vùng núi Tây Bắc đến khách hàng.
+        </p>
+        <p>
+            Chúng tôi mong muốn mang đến những sản phẩm đặc sản
+            với thông tin rõ ràng, đóng gói cẩn thận và dịch vụ
+            chăm sóc khách hàng chu đáo.
+        </p>
+    </div>
+    <div class="about-picture">
+        🐃
+        <h3>ĐẬM VỊ NÚI RỪNG</h3>
+        <p>TRỌN TÌNH TÂY BẮC</p>
+    </div>
+</section>
+
+<!-- LIÊN HỆ -->
+<section class="contact" id="contact">
+    <h2>LIÊN HỆ VỚI CHÚNG TÔI</h2>
+    <p>TRÂU NÚI BẮC - Đặc sản thịt trâu gác bếp Tây Bắc</p>
+    <p>Hotline: 0327835496</p>
+    <p>Facebook https://www.facebook.com/share/19rsWBDYB7/ | Zalo 0327835496</p>
+</section>
+
+<!-- CHÂN TRANG -->
+<footer>
+    <h2>🐃 TRÂU NÚI BẮC</h2>
+    <p>Đậm vị núi rừng - Trọn tình Tây Bắc</p>
+    <p>© 2026 TRÂU NÚI BẮC</p>
+</footer>
+
+<!-- LỚP NỀN MODAL -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- GIỎ HÀNG -->
+<div class="cart-panel" id="cart-panel">
+    <div class="panel-header">
+        <h2>🛒 Giỏ hàng của bạn</h2>
+        <button class="close-button" onclick="closeAll()">✕</button>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-footer">
+        <h3>Tổng tiền: <span id="cart-total">0đ</span></h3>
+        <button class="checkout-button" onclick="goCheckout()">
+            TIẾN HÀNH ĐẶT HÀNG
+        </button>
+    </div>
+</div>
+
+<!-- CHI TIẾT / ĐẶT HÀNG -->
+<div class="checkout-panel" id="checkout-panel">
+    <div class="panel-header">
+        <h2>📍 Địa chỉ nhận hàng</h2>
+        <button class="close-button" onclick="closeAll()">✕</button>
+    </div>
+
+    <form id="checkout-form">
+        <label>Họ và tên người nhận *</label>
+        <input type="text" id="fullname"
+               placeholder="Nhập họ và tên" required>
+
+        <label>Số điện thoại *</label>
+        <input type="tel" id="phone"
+               placeholder="Nhập số điện thoại"
+               pattern="[0-9]{10,11}" required>
+
+        <label>Tỉnh / Thành phố *</label>
+        <input type="text" id="province"
+               placeholder="Ví dụ: Lào Cai" required>
+
+        <label>Quận / Huyện / Phường / Xã *</label>
+        <input type="text" id="district"
+               placeholder="Nhập khu vực" required>
+
+        <label>Địa chỉ cụ thể *</label>
+        <textarea id="address"
+                  placeholder="Số nhà, tên đường, thôn..."
+                  required></textarea>
+
+        <label>Ghi chú cho người bán</label>
+        <textarea id="note"
+                  placeholder="Ghi chú nếu có"></textarea>
+
+        <h3 class="form-title">SẢN PHẨM ĐẶT MUA</h3>
+        <div id="checkout-items"></div>
+
+        <div class="checkout-summary">
+            <p>Tiền hàng: <span id="subtotal">0đ</span></p>
+            <p>Phí vận chuyển: <span id="shipping">30.000đ</span></p>
+            <h3>Tổng thanh toán: <span id="grand-total">0đ</span></h3>
+        </div>
+
+        <label>Phương thức thanh toán</label>
+        <select id="payment">
+            <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+            <option value="Bank">Chuyển khoản ngân hàng</option>
+        </select>
+
+        <button type="submit" class="checkout-button">
+            XÁC NHẬN ĐẶT HÀNG
+        </button>
+    </form>
+</div>
+
+<!-- THÔNG BÁO ĐẶT HÀNG -->
+<div class="success-panel" id="success-panel">
+    <div class="success-icon">✓</div>
+    <h2>ĐẶT HÀNG THÀNH CÔNG!</h2>
+    <div id="order-info"></div>
+    <button class="checkout-button" onclick="finishOrder()">
+        TIẾP TỤC MUA HÀNG
+    </button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
